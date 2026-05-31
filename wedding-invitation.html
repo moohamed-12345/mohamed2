@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sherif & Hala – Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #f5f0e8;
+      --parchment:#ede8dc;
+      --gold:     #b8986a;
+      --gold-lt:  #d4b88a;
+      --ink:      #1a1a1a;
+      --shadow:   rgba(0,0,0,.18);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #c9c4bc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      font-family: 'Cormorant Garamond', serif;
+      padding: 2rem 1rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      width: min(420px, 100%);
+      background: var(--cream);
+      border-radius: 4px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.18);
+      overflow: hidden;
+      position: relative;
+      animation: rise .9s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes rise {
+      from { opacity:0; transform: translateY(40px) scale(.97); }
+      to   { opacity:1; transform: translateY(0)   scale(1); }
+    }
+
+    /* ── Envelope top ── */
+    .envelope-top {
+      position: relative;
+      background: var(--parchment);
+      padding-bottom: 3rem;
+    }
+
+    /* Diamond photo frame */
+    .diamond-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 2.5rem;
+    }
+    .diamond-frame {
+      width: 260px;
+      height: 260px;
+      transform: rotate(45deg);
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 8px 30px var(--shadow);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: rotate(45deg) translateY(0); }
+      50%      { transform: rotate(45deg) translateY(-6px); }
+    }
+    .diamond-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: rotate(-45deg) scale(1.45);
+      transform-origin: center;
+      filter: brightness(.88) contrast(1.05);
+    }
+
+    /* Envelope flap lines */
+    .flap-left, .flap-right {
+      position: absolute;
+      bottom: 0;
+      width: 50%;
+      height: 3rem;
+      background: var(--parchment);
+    }
+    .flap-left  { left:0;  border-top-right-radius: 100% 100%; }
+    .flap-right { right:0; border-top-left-radius:  100% 100%; }
+    .flap-center {
+      position: absolute;
+      bottom: 0; left:50%;
+      transform: translateX(-50%);
+      width: 2px; height: 2.8rem;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: .5;
+    }
+
+    /* ── Body ── */
+    .card-body {
+      background: var(--cream);
+      padding: 2rem 2.2rem 2.5rem;
+      text-align: center;
+    }
+
+    /* Names */
+    .names {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .7s .3s both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(14px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 9vw, 3.4rem);
+      color: var(--ink);
+      line-height: 1;
+    }
+    .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-style: italic;
+      line-height: 1;
+      margin-top: .3rem;
+    }
+
+    /* Flourish divider */
+    .flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: .6rem 0 1.4rem;
+      animation: fadeUp .7s .45s both;
+    }
+    .flourish svg { width: 220px; }
+
+    /* Date block */
+    .date-block { animation: fadeUp .7s .55s both; }
+    .date-line { font-family: 'Cinzel', serif; font-size: 1.25rem; letter-spacing: .12em; color: var(--ink); font-weight:600; }
+    .year-line {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      letter-spacing: .15em;
+      color: var(--ink);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      margin: .15rem 0;
+    }
+    .year-dash { flex:1; max-width:50px; height:1px; background: var(--gold); }
+    .time-line { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; letter-spacing: .18em; color: var(--ink); text-transform:uppercase; margin-top:.2rem; }
+
+    /* Venue */
+    .venue {
+      margin: 1.1rem auto 0;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      letter-spacing: .02em;
+      animation: fadeUp .7s .65s both;
+    }
+
+    /* Bottom flourish */
+    .flourish-bottom { margin: 1.3rem 0 1.5rem; animation: fadeUp .7s .75s both; }
+
+    /* Footer banner */
+    .footer-banner {
+      border: 1.5px solid var(--gold);
+      border-radius: 2px;
+      padding: .85rem 1.2rem;
+      margin-top: .6rem;
+      animation: fadeUp .7s .85s both;
+    }
+    .footer-text {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      color: var(--ink);
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    /* Corner accents on banner */
+    .corner { position:absolute; width:10px; height:10px; border-color: var(--gold); border-style:solid; }
+    .footer-banner { position:relative; }
+    .corner.tl { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+    .corner.tr { top:-1px; right:-1px; border-width:2px 2px 0 0; }
+    .corner.bl { bottom:-1px; left:-1px; border-width:0 0 2px 2px; }
+    .corner.br { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+
+    /* Shimmer on names on hover */
+    .name:hover { color: var(--gold); transition: color .4s; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Envelope top with diamond photo -->
+  <div class="envelope-top">
+    <div class="diamond-wrap">
+      <div class="diamond-frame">
+        <!-- Silhouette couple placeholder – replace src with real photo -->
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
+             alt="Sherif & Hala" />
+      </div>
+    </div>
+    <div class="flap-left"></div>
+    <div class="flap-right"></div>
+    <div class="flap-center"></div>
+  </div>
+
+  <!-- Card body -->
+  <div class="card-body">
+
+    <!-- Names -->
+    <div class="names">
+      <span class="name">Sherif</span>
+      <span class="ampersand">&amp;</span>
+      <span class="name">Hala</span>
+    </div>
+
+    <!-- Top flourish -->
+    <div class="flourish">
+      <svg viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 20 Q40 5 70 20 Q100 35 130 20 Q160 5 150 20" stroke="#b8986a" stroke-width="1.2" fill="none"/>
+        <circle cx="150" cy="20" r="4" fill="#b8986a"/>
+        <path d="M290 20 Q260 5 230 20 Q200 35 170 20 Q160 5 150 20" stroke="#b8986a" stroke-width="1.2" fill="none"/>
+        <!-- Tiny tulip centre -->
+        <path d="M147 16 Q150 10 153 16" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M145 17 Q150 12 155 17" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <!-- left leaves -->
+        <path d="M80 20 Q85 13 92 18" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M108 18 Q114 12 120 17" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <!-- right leaves -->
+        <path d="M220 20 Q215 13 208 18" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M192 18 Q186 12 180 17" stroke="#b8986a" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Date -->
+    <div class="date-block">
+      <div class="date-line">3TH OF JULY</div>
+      <div class="year-line">
+        <span class="year-dash"></span>
+        2026
+        <span class="year-dash"></span>
+      </div>
+      <div class="time-line">At 6 PM</div>
+    </div>
+
+    <!-- Venue -->
+    <div class="venue">
+      Al Aly Al Azim<br>Mosque, Almaza<br>Open air Hall
+    </div>
+
+    <!-- Bottom flourish (mirror) -->
+    <div class="flourish flourish-bottom">
+      <svg viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 20 Q40 35 70 20 Q100 5 130 20 Q140 28 150 20" stroke="#b8986a" stroke-width="1.2" fill="none"/>
+        <circle cx="150" cy="20" r="4" fill="#b8986a"/>
+        <path d="M290 20 Q260 35 230 20 Q200 5 170 20 Q160 28 150 20" stroke="#b8986a" stroke-width="1.2" fill="none"/>
+        <path d="M147 24 Q150 30 153 24" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M145 23 Q150 29 155 23" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M80 20 Q85 27 92 22" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M108 22 Q114 28 120 23" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M220 20 Q215 27 208 22" stroke="#b8986a" stroke-width="1" fill="none"/>
+        <path d="M192 22 Q186 28 180 23" stroke="#b8986a" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Footer banner -->
+    <div class="footer-banner">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+      <div class="footer-text">
+        WE CAN'T WAIT TO CELEBRATE<br>
+        OUR SPECIAL DAY WITH YOU!
+      </div>
+    </div>
+
+  </div><!-- /card-body -->
+</div><!-- /card -->
+
+<script>
+  // Subtle parallax tilt on hover (desktop)
+  const card = document.querySelector('.card');
+  document.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width  / 2;
+    const cy = rect.top  + rect.height / 2;
+    const dx = (e.clientX - cx) / (rect.width  / 2);
+    const dy = (e.clientY - cy) / (rect.height / 2);
+    card.style.transform = `perspective(900px) rotateY(${dx*4}deg) rotateX(${-dy*4}deg)`;
+  });
+  document.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    card.style.transition = 'transform .5s ease';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)';
+  });
+</script>
+
+</body>
+</html>
